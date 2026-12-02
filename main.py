@@ -942,12 +942,22 @@ def visualization_page(state: State) -> Page:
     make_single_plot(state, dataset)
     picture = plot_picture()
     contents.append(Image(picture, alt="Selected PIV velocity visualization"))
-    contents.append(Download("Download this graph as PNG",
-                             safe_filename(dataset.name) + "_" +
-                             safe_filename(state.plot_mode) + ".png", picture,
-                             content_type="image/png"))
-    contents.append(Link("Return to results", "leave_visualization"))
-    return Page(state, contents)
+    contents.append(
+      Row(
+          Download(
+              "Download this graph as PNG",
+              safe_filename(dataset.name) + "_" +
+              safe_filename(state.plot_mode) + ".png",
+              picture,
+              content_type="image/png"
+          ),
+          Link("Return to results", "leave_visualization"),
+          style_gap="24px",
+          style_margin="20px 0",
+          style_flex_wrap="wrap"
+      )
+    )    
+  return Page(state, contents)
 
 
 @route
@@ -1088,7 +1098,7 @@ def settings_page(state: State) -> Page:
              TextBox("stationary_text", str(state.stationary_cutoff)),
              Paragraph("Measurements aren't converted when you change unit labels.")),
         Button("Save all settings", "save_settings"),
-        Link("Cancel changes", "leave_settings")]
+        Link("Return home", "leave_settings")]
     return Page(state, contents)
 
 
